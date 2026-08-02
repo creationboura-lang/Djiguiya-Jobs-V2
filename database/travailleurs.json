@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1785617990585,
+    "nom": "Test Djiguiya",
+    "telephone": "70000000",
+    "ville": "Bamako",
+    "metier": "Chauffeur",
+    "experience": "3 ans",
+    "statut": "En attente",
+    "date_creation": "2026-08-01T20:59:50.585Z"
+  },
+  {
+    "id": 1785670952285,
+    "nom": "Test Birama",
+    "telephone": "70000000",
+    "metier": "Chauffeur",
+    "statut": "En attente"
+  },
+  {
+    "id": 1785671000253,
+    "nom": "Test Birama",
+    "telephone": "70000000",
+    "metier": "Chauffeur",
+    "statut": "En attente"
+  },
+  {
+    "id": 1785677544055,
+    "nom": "Mina ",
+    "telephone": "77777777",
+    "date_naissance": "2020-08-02",
+    "ville": "Bamako",
+    "metier": "Cuisinier",
+    "experience": "2 ans",
+    "niveau_etudes": "Baccalauréat",
+    "disponibilite": "Disponible immédiatement",
+    "annees_experience": "2",
+    "statut": "En attente"
+  },
+  {
+    "id": 1785677977871,
+    "nom": "Nouveau Test",
+    "telephone": "78888888",
+    "metier": "Maçon",
+    "statut": "En attente",
+    "date_creation": "2026-08-02T13:39:37.871Z"
+  },
+  {
+    "id": 1785679907527,
+    "nom": "Boura Création",
+    "telephone": "96607579",
+    "date_naissance": "2005-08-02",
+    "ville": "Bamako",
+    "metier": "Chauffeur",
+    "experience": "1",
+    "niveau_etudes": "Baccalauréat",
+    "disponibilite": "Disponible immédiatement",
+    "annees_experience": "",
+    "photoProfil": "1785679907346-1000032427.png",
+    "nina": "1785679907501-1000032266.jpg",
+    "cv": null,
+    "statut": "Validé",
+    "date_creation": "2026-08-02T14:11:47.527Z"
+  }
+]

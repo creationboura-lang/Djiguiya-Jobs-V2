@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1785684034447,
+    "nom_entreprise": "Boura Services",
+    "telephone": "96607580",
+    "adresse": "Bamako",
+    "domaine": "Transport",
+    "besoin": "Chauffeur",
+    "statut": "Validé",
+    "date_creation": "2026-08-02T15:20:34.447Z"
+  },
+  {
+    "id": 1785684242852,
+    "nom_entreprise": "Ami service",
+    "telephone": "88888888",
+    "adresse": "Kalaban coro",
+    "domaine": "Restauration",
+    "besoin": "Cuisinier ",
+    "statut": "En attente",
+    "date_creation": "2026-08-02T15:24:02.852Z"
+  }
+]

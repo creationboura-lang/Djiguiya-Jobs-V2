@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Connexion Admin - Djiguiya Jobs</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+
+<body>
+
+
+<section class="categories">
+
+
+<h2>🔐 Connexion Administrateur</h2>
+
+
+<form id="loginAdmin">
+
+
+<label>
+Nom utilisateur
+</label>
+
+<input 
+type="text"
+id="username"
+placeholder="Nom admin"
+required>
+
+
+<label>
+Mot de passe
+</label>
+
+<input
+type="password"
+id="password"
+placeholder="Mot de passe"
+required>
+
+
+<button type="submit">
+Se connecter
+</button>
+
+
+</form>
+
+
+</section>
+
+
+
+<script>
+
+
+document
+.getElementById("loginAdmin")
+.addEventListener("submit", function(e){
+
+
+e.preventDefault();
+
+
+
+const username =
+document.getElementById("username").value;
+
+
+const password =
+document.getElementById("password").value;
+
+
+
+// Identifiants temporaires de test
+
+if(username === "admin" && password === "djiguiya2026"){
+
+
+localStorage.setItem(
+"adminConnecte",
+"oui"
+);
+
+
+window.location.href="admin.html";
+
+
+}
+
+else{
+
+
+alert("❌ Identifiants incorrects");
+
+
+}
+
+
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>

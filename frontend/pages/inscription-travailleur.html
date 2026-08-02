@@ -1,0 +1,287 @@
+<header>
+
+<div class="logo"> <h1>Djiguiya 
+Jobs</h1> </div>
+
+<nav> <a 
+href="../index.html">Accueil</a> 
+<a 
+href="emplois.html">Emplois</a> 
+<a 
+href="connexion.html">Connexion</a> 
+</nav> placeholder="Votre ville" 
+required>
+
+
+
+<label>Métier recherché</label>
+
+<select id="metier" required> 
+</option> 
+<option>Électricien</option> 
+<option>Plombier</option> 
+<option>Soudeur</option> 
+<option>Menuisier</option> 
+<option>Peintre</option> 
+<option>Jardinier</option> 
+<option>Autre</option> <select 
+id="niveau_etudes">
+
+<option>Aucun</option> 
+<option>Primaire</option> 
+<option>Secondaire</option> 
+<option>CAP / BT</option> 
+<option>Baccalauréat</option> 
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inscription Travailleur - Djiguiya Jobs</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+<h1>Djiguiya Jobs</h1>
+</div>
+
+
+<nav>
+
+<a href="../index.html">Accueil</a>
+<a href="emplois.html">Emplois</a>
+<a href="connexion.html">Connexion</a>
+
+</nav>
+
+</header>
+
+
+
+
+<section class="categories">
+
+
+<h2>👤 Inscription Travailleur</h2>
+
+
+<form id="formTravailleur" enctype="multipart/form-data">
+
+
+
+<h3>Informations personnelles</h3>
+
+
+
+<label>Nom complet</label>
+
+<input 
+type="text"
+name="nom"
+placeholder="Nom complet"
+required>
+
+
+
+<label>Téléphone WhatsApp</label>
+
+<input 
+type="tel"
+name="telephone"
+placeholder="Téléphone WhatsApp"
+required>
+
+
+
+<label>Date de naissance</label>
+
+<input 
+type="date"
+name="date_naissance"
+required>
+
+
+
+<label>Ville</label>
+
+<input
+type="text"
+name="ville"
+placeholder="Ville"
+required>
+
+
+
+
+<label>Métier</label>
+
+<select name="metier" required>
+
+<option value="">-- Choisir un métier --</option>
+
+<option>Chauffeur</option>
+<option>Gardien</option>
+<option>Maçon</option>
+<option>Cuisinier</option>
+<option>Serveur / Serveuse</option>
+<option>Agent d'entretien</option>
+<option>Électricien</option>
+<option>Plombier</option>
+<option>Menuisier</option>
+<option>Soudeur</option>
+
+</select>
+
+
+
+
+<label>Expérience</label>
+
+<textarea
+name="experience"
+placeholder="Votre expérience"
+rows="4"></textarea>
+
+
+
+
+<label>Niveau d'études</label>
+
+<select name="niveau_etudes">
+
+<option>Aucun</option>
+<option>Primaire</option>
+<option>Secondaire</option>
+<option>CAP / BT</option>
+<option>Baccalauréat</option>
+<option>Licence</option>
+<option>Master</option>
+
+</select>
+
+
+
+
+<label>Disponibilité</label>
+
+<select name="disponibilite" required>
+
+<option value="">
+-- Choisir --
+</option>
+
+<option>
+Disponible immédiatement
+</option>
+
+<option>
+Disponible dans une semaine
+</option>
+
+<option>
+Disponible dans un mois
+</option>
+
+</select>
+
+
+
+
+<label>Années d'expérience</label>
+
+<input
+type="number"
+name="annees_experience"
+placeholder="Nombre d'années">
+
+
+
+
+
+<h3>Documents</h3>
+
+
+<label>
+Photo de profil
+</label>
+
+<input
+id="photoProfil"
+name="photoProfil"
+type="file"
+accept="image/*">
+
+
+
+<img
+id="previewPhoto"
+src=""
+width="150"
+style="display:none;margin-top:10px;border-radius:50%;">
+
+
+
+
+<label>
+Photo NINA ou pièce d'identité
+</label>
+
+<input
+name="nina"
+type="file"
+accept="image/*">
+
+
+
+
+
+<label>
+CV (facultatif)
+</label>
+
+<input
+name="cv"
+type="file"
+accept=".pdf,.doc,.docx">
+
+
+
+
+
+<button type="submit">
+
+Créer mon compte
+
+</button>
+
+
+
+</form>
+
+
+
+</section>
+
+
+
+
+<script src="../js/main.js"></script>
+
+<script src="../js/inscription.js"></script>
+
+
+
+</body>
+
+</html>

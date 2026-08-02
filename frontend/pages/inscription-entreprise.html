@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inscription Entreprise - Djiguiya Jobs</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>🏢 Djiguiya Jobs</h1>
+
+<nav>
+<a href="../index.html">Accueil</a>
+</nav>
+
+</header>
+
+
+
+<section class="categories">
+
+
+<h2>Inscription Entreprise</h2>
+
+
+
+<form id="formEntreprise">
+
+
+<label>
+Nom de l'entreprise
+</label>
+
+<input
+type="text"
+name="nom_entreprise"
+placeholder="Ex: Boura Services"
+required>
+
+
+
+<label>
+Téléphone WhatsApp
+</label>
+
+<input
+type="tel"
+name="telephone"
+placeholder="Numéro WhatsApp"
+required>
+
+
+
+<label>
+Adresse
+</label>
+
+<input
+type="text"
+name="adresse"
+placeholder="Ville / quartier">
+
+
+
+<label>
+Domaine d'activité
+</label>
+
+<select name="domaine" required>
+
+<option value="">
+-- Choisir --
+</option>
+
+<option>
+Transport
+</option>
+
+<option>
+Bâtiment
+</option>
+
+<option>
+Commerce
+</option>
+
+<option>
+Restauration
+</option>
+
+<option>
+Sécurité
+</option>
+
+<option>
+Autre
+</option>
+
+</select>
+
+
+
+<label>
+Quel travailleur recherchez-vous ?
+</label>
+
+<textarea
+name="besoin"
+placeholder="Ex: Chauffeur, gardien, cuisinier..."
+rows="4">
+</textarea>
+
+
+
+<button type="submit">
+Créer le compte entreprise
+</button>
+
+
+</form>
+
+
+</section>
+
+
+
+<script>
+
+
+document
+.getElementById("formEntreprise")
+.addEventListener("submit", async function(e){
+
+
+e.preventDefault();
+
+
+
+const donnees =
+new FormData(this);
+
+
+
+const objet = Object.fromEntries(
+donnees.entries()
+);
+
+
+
+try{
+
+
+const response = await fetch(
+
+"http://localhost:3000/api/entreprises",
+
+{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify(objet)
+
+}
+
+);
+
+
+
+const resultat =
+await response.json();
+
+
+
+alert(resultat.message);
+
+
+
+if(response.ok){
+
+this.reset();
+
+}
+
+
+
+}
+
+catch(error){
+
+alert(
+"Erreur de connexion au serveur"
+);
+
+}
+
+
+
+});
+
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin - Djiguiya Jobs</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+.carte-travailleur,
+.carte-entreprise{
+
+padding:20px;
+margin:15px 0;
+border:1px solid #ccc;
+border-radius:10px;
+
+}
+
+.photo-admin{
+
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:50%;
+
+}
+
+button{
+
+padding:10px;
+margin:5px;
+
+}
+
+.section-admin{
+
+margin-top:30px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>👨‍💼 Djiguiya Jobs Admin</h1>
+
+<a href="../index.html">
+Accueil
+</a>
+
+</header>
+
+
+
+<section class="categories">
+
+
+<h2>Tableau de bord administrateur</h2>
+
+
+
+<div class="section-admin">
+
+
+<h2>👷 Gestion des travailleurs</h2>
+
+
+<select id="filtreTravailleur" onchange="chargerTravailleurs()">
+
+<option value="Tous">
+Tous
+</option>
+
+<option value="En attente">
+⏳ En attente
+</option>
+
+<option value="Validé">
+✅ Validés
+</option>
+
+<option value="Refusé">
+❌ Refusés
+</option>
+
+</select>
+
+
+<div id="listeTravailleurs">
+
+Chargement...
+
+</div>
+
+
+</div>
+
+
+
+<div class="section-admin">
+
+
+<h2>🏢 Gestion des entreprises</h2>
+
+
+<select id="filtreEntreprise" onchange="chargerEntreprises()">
+
+
+<option value="Tous">
+Toutes
+</option>
+
+
+<option value="En attente">
+⏳ En attente
+</option>
+
+
+<option value="Validé">
+✅ Validées
+</option>
+
+
+<option value="Refusé">
+❌ Refusées
+</option>
+
+
+</select>
+
+
+
+<div id="listeEntreprises">
+
+Chargement...
+
+</div>
+
+
+</div>
+
+<script>
+
+
+// Protection admin
+
+if(localStorage.getItem("adminConnecte") !== "oui"){
+
+window.location.href="admin-login.html";
+
+}
+
+
+
+// =======================
+// TRAVAILLEURS
+// =======================
+
+
+async function chargerTravailleurs(){
+
+
+const response = await fetch(
+"http://localhost:3000/api/travailleurs"
+);
+
+
+const travailleurs = await response.json();
+
+
+
+const filtre =
+document.getElementById("filtreTravailleur").value;
+
+
+
+const liste =
+document.getElementById("listeTravailleurs");
+
+
+
+liste.innerHTML="";
+
+
+
+const resultats =
+
+filtre === "Tous"
+
+?
+
+travailleurs
+
+:
+
+travailleurs.filter(
+(t)=>t.statut===filtre
+);
+
+
+
+resultats.forEach(t=>{
+
+
+
+const carte=document.createElement("div");
+
+
+carte.className="carte-travailleur";
+
+
+
+carte.innerHTML=`
+
+
+${t.photoProfil ?
+
+`
+
+<img class="photo-admin"
+
+src="http://localhost:3000/uploads/${t.photoProfil}">
+
+`
+
+:
+
+"📷 Pas de photo"
+
+}
+
+
+
+<h3>👤 ${t.nom}</h3>
+
+
+<p>📱 ${t.telephone}</p>
+
+
+<p>🏙️ ${t.ville || "Non renseignée"}</p>
+
+
+<p>🔧 ${t.metier}</p>
+
+
+<p>⏳ Statut :
+<strong>${t.statut}</strong>
+</p>
+
+
+
+${t.nina ?
+
+`
+
+<a target="_blank"
+
+href="http://localhost:3000/uploads/${t.nina}">
+
+🪪 Voir NINA
+
+</a>
+
+`
+
+:""}
+
+
+
+<br>
+
+
+<button onclick="changerStatutTravailleur(${t.id},'Validé')">
+
+✅ Valider
+
+</button>
+
+
+<button onclick="changerStatutTravailleur(${t.id},'Refusé')">
+
+❌ Refuser
+
+</button>
+
+
+`;
+
+
+
+liste.appendChild(carte);
+
+
+});
+
+
+
+}
+
+
+
+
+
+async function changerStatutTravailleur(id,statut){
+
+
+await fetch(
+
+`http://localhost:3000/api/travailleurs/${id}`,
+
+{
+
+method:"PUT",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify({
+
+statut:statut
+
+})
+
+}
+
+);
+
+
+
+chargerTravailleurs();
+
+
+}
+
+
+
+
+
+// =======================
+// ENTREPRISES
+// =======================
+
+
+async function chargerEntreprises(){
+
+
+const response = await fetch(
+
+"http://localhost:3000/api/entreprises"
+
+);
+
+
+
+const entreprises = await response.json();
+
+
+
+const filtre =
+
+document.getElementById("filtreEntreprise").value;
+
+
+
+const liste =
+
+document.getElementById("listeEntreprises");
+
+
+
+liste.innerHTML="";
+
+
+
+const resultats =
+
+filtre === "Tous"
+
+?
+
+entreprises
+
+:
+
+entreprises.filter(
+
+(e)=>e.statut===filtre
+
+);
+
+
+
+
+
+resultats.forEach(e=>{
+
+
+
+const carte=document.createElement("div");
+
+
+carte.className="carte-entreprise";
+
+
+
+carte.innerHTML=`
+
+
+<h3>🏢 ${e.nom_entreprise}</h3>
+
+
+<p>📱 Téléphone : ${e.telephone}</p>
+
+
+<p>📍 Adresse : ${e.adresse}</p>
+
+
+<p>🏭 Domaine : ${e.domaine}</p>
+
+
+<p>👷 Besoin : ${e.besoin}</p>
+
+
+<p>⏳ Statut :
+<strong>${e.statut}</strong>
+</p>
+
+
+
+<button onclick="changerStatutEntreprise(${e.id},'Validé')">
+
+✅ Valider
+
+</button>
+
+
+
+<button onclick="changerStatutEntreprise(${e.id},'Refusé')">
+
+❌ Refuser
+
+</button>
+
+
+
+`;
+
+
+
+liste.appendChild(carte);
+
+
+
+});
+
+
+
+}
+
+
+
+
+
+async function changerStatutEntreprise(id,statut){
+
+
+await fetch(
+
+`http://localhost:3000/api/entreprises/${id}`,
+
+{
+
+method:"PUT",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify({
+
+statut:statut
+
+})
+
+}
+
+);
+
+
+
+chargerEntreprises();
+
+
+}
+
+
+
+
+
+chargerTravailleurs();
+
+chargerEntreprises();
+
+
+
+</script>
+
+
+</body>
+
+</html>

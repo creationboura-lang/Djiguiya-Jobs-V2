@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Travailleurs disponibles - Djiguiya Jobs</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+.carte-emploi{
+background:#fff;
+border-radius:15px;
+padding:20px;
+margin:20px auto;
+max-width:420px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+.photo-emploi{
+width:140px;
+height:140px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #1e88e5;
+margin-bottom:15px;
+}
+
+.btn-whatsapp{
+display:inline-block;
+background:#25D366;
+color:white;
+padding:12px 20px;
+border-radius:8px;
+text-decoration:none;
+font-weight:bold;
+margin-top:15px;
+}
+
+.btn-whatsapp:hover{
+background:#128C7E;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>👷 Travailleurs disponibles</h1>
+
+<nav>
+
+<a href="../index.html">Accueil</a>
+
+<a href="inscription-travailleur.html">Devenir travailleur</a>
+
+<a href="entreprise.html">Entreprise</a>
+
+</nav>
+
+</header>
+
+<section>
+
+<div id="listeEmplois">
+
+Chargement...
+
+</div>
+
+</section>
+
+<script>
+
+async function chargerEmplois(){
+
+try{
+
+const response=await fetch(
+"http://localhost:3000/api/travailleurs/valides"
+);
+
+const travailleurs=await response.json();
+
+const liste=document.getElementById("listeEmplois");
+
+liste.innerHTML="";
+
+if(travailleurs.length===0){
+
+liste.innerHTML="<h2>Aucun travailleur disponible.</h2>";
+
+return;
+
+}
+
+travailleurs.forEach(travailleur=>{
+
+const message=
+`Bonjour Djiguiya Jobs, je suis intéressé par le profil de ${travailleur.nom} (${travailleur.metier}). Merci de me contacter.`;
+
+const lienWhatsapp=
+`https://wa.me/22396607579?text=${encodeURIComponent(message)}`;
+
+const carte=document.createElement("div");
+
+carte.className="carte-emploi";
+
+carte.innerHTML=`
+
+<img
+class="photo-emploi"
+src="http://localhost:3000/uploads/${travailleur.photoProfil}"
+>
+
+<h2>${travailleur.nom}</h2>
+
+<p>📍 <b>Ville :</b> ${travailleur.ville}</p>
+
+<p>🔧 <b>Métier :</b> ${travailleur.metier}</p>
+
+<p>💼 <b>Expérience :</b> ${travailleur.experience}</p>
+
+<a
+class="btn-whatsapp"
+href="${lienWhatsapp}"
+target="_blank"
+>
+
+📱 Contacter sur WhatsApp
+
+</a>
+
+`;
+
+liste.appendChild(carte);
+
+});
+
+}
+
+catch(error){
+
+document.getElementById("listeEmplois").innerHTML=
+
+"<h2>❌ Impossible de charger les travailleurs.</h2>";
+
+}
+
+}
+
+chargerEmplois();
+
+</script>
+
+</body>
+
+</html>

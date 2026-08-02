@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+body {
+    background: #f5f7fa;
+    color: #222;
+}
+
+
+/* Navigation */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+
+.logo h1 {
+    color: #0b5ed7;
+}
+
+
+nav a {
+    text-decoration: none;
+    margin-left: 20px;
+    color: #333;
+    font-weight: bold;
+}
+
+
+nav a:hover {
+    color: #198754;
+}
+
+
+/* Grande section */
+
+.hero {
+    min-height: 600px;
+    padding: 80px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(135deg,#0b5ed7,#198754);
+    color: white;
+}
+
+
+.hero-text {
+    max-width: 600px;
+}
+
+
+.hero h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+
+button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    margin-top: 25px;
+    margin-right: 10px;
+    cursor: pointer;
+    background: white;
+    color: #0b5ed7;
+    font-weight: bold;
+}
+
+
+button:hover {
+    transform: scale(1.05);
+}
+
+
+/* Recherche */
+
+.search-box {
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    color:#222;
+    width:350px;
+}
+
+
+.search-box input {
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+
+.search-box button {
+    background:#198754;
+    color:white;
+}
+
+
+/* Catégories */
+
+.categories {
+    padding:60px 8%;
+    text-align:center;
+}
+
+
+.cards {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:30px;
+}
+
+
+.cards div {
+    background:white;
+    padding:30px;
+    width:180px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+
+/* Statistiques */
+
+.stats {
+    padding:60px 8%;
+    text-align:center;
+    background:white;
+}
+
+
+.stats p {
+    margin:20px;
+    font-size:20px;
+}
+
+
+/* Footer */
+
+footer {
+    text-align:center;
+    padding:30px;
+    background:#111;
+    color:white;
+}
+
+
+/* Téléphones */
+
+@media(max-width:800px){
+
+header{
+    flex-direction:column;
+}
+
+nav{
+    margin-top:20px;
+}
+
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+
+.hero h2{
+    font-size:32px;
+}
+
+
+.search-box{
+    width:100%;
+}
+
+
+}
+
+/* Formulaires Djiguiya Jobs */
+
+form {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: 30px auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+
+form input,
+form select {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #0b5ed7;
+}
+
+
+form button {
+    width: 100%;
+    background: #198754;
+    color: white;
+    margin-top: 25px;
+    font-size: 17px;
+}
+
+/* Barre de progression inscription */
+
+.progress-container {
+    width: 100%;
+    background: #e9ecef;
+    border-radius: 20px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+
+.progress-bar {
+    width: 25%;
+    background: #198754;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.etape {
+    display: none;
+}
+
+.etape.active {
+    display: block;
+}
